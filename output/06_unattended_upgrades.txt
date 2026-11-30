@@ -1,0 +1,28 @@
+rescue@relay:~$ sudo apt install -y unattended-upgrades
+Summary:
+  Upgrading: 0, Installing: 21, Removing: 0, Not Upgrading: 0
+...
+Creating config file /etc/apt/apt.conf.d/20auto-upgrades with new version
+Creating config file /etc/apt/apt.conf.d/50unattended-upgrades with new version
+Created symlink '/etc/systemd/system/multi-user.target.wants/unattended-upgrades.service' -> '/usr/lib/systemd/system/unattended-upgrades.service'.
+/usr/sbin/policy-rc.d returned 101, not running 'start unattended-upgrades.service'
+
+rescue@relay:~$ cat /etc/apt/apt.conf.d/20auto-upgrades
+APT::Periodic::Update-Package-Lists "1";
+APT::Periodic::Unattended-Upgrade "1";
+
+rescue@relay:~$ sudo unattended-upgrade --dry-run --debug 2>&1 | tail -15
+[pinning lines omitted]
+pkgs that look like they should be upgraded:
+Fetched 0 B in 0s (0 B/s)
+fetch.run() result: 0
+Packages blacklist due to conffile prompts: []
+No packages found that can be upgraded unattended and no pending auto-removals
+The list of kept packages can't be calculated in dry-run mode.
+upgrade result: True No packages found that can be upgraded unattended and no pending auto-removals
+
+rescue@relay:~$ systemctl list-timers apt-daily* --no-pager
+NEXT                        LEFT LAST PASSED UNIT                    ACTIVATES
+Tue 2026-12-01 02:55:15 UTC  14h -         - apt-daily.timer         apt-daily.service
+Tue 2026-12-01 06:41:37 UTC  18h -         - apt-daily-upgrade.timer apt-daily-upgrade.service
+2 timers listed.

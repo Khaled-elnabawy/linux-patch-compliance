@@ -1,0 +1,15 @@
+rescue@relay:~$ sudo apt -s upgrade
+
+Upgrading:
+  libc-bin  libc-gconv-modules-extra  libc6  perl-base
+
+Summary:
+  Upgrading: 4, Installing: 0, Removing: 0, Not Upgrading: 0
+Inst perl-base [5.40.1-7ubuntu0.3] (5.40.1-7ubuntu0.4 Ubuntu:26.04/resolute-updates, Ubuntu:26.04/resolute-security [amd64])
+Conf perl-base (5.40.1-7ubuntu0.4 ...)
+Inst libc-gconv-modules-extra [2.43-2ubuntu2.4] (2.43-2ubuntu2.7 ...) [libc6:amd64 ]
+Conf libc-gconv-modules-extra (2.43-2ubuntu2.7 ...) [libc6:amd64 ]
+Inst libc6 [2.43-2ubuntu2.4] (2.43-2ubuntu2.7 ...)
+Conf libc6 (2.43-2ubuntu2.7 ...)
+Inst libc-bin [2.43-2ubuntu2.4] (2.43-2ubuntu2.7 ...)
+Conf libc-bin (2.43-2ubuntu2.7 ...)

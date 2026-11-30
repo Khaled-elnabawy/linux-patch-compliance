@@ -1,0 +1,24 @@
+=== dpkg versions ===
+ii  libc-bin                       2.43-2ubuntu2.7   amd64        GNU C Library: Binaries
+ii  libc-gconv-modules-extra:amd64 2.43-2ubuntu2.7   amd64        GNU C Library: Non-essential gconv modules
+ii  libc6:amd64                    2.43-2ubuntu2.7   amd64        GNU C Library: Shared libraries
+ii  perl-base                      5.40.1-7ubuntu0.4 amd64        minimal Perl system
+=== apt history (upgrade entry) ===
+Commandline: apt upgrade -y
+Requested-By: rescue (1001)
+Upgrade: libc-gconv-modules-extra:amd64 (2.43-2ubuntu2.4, 2.43-2ubuntu2.7), libc6:amd64 (2.43-2ubuntu2.4, 2.43-2ubuntu2.7), perl-base:amd64 (5.40.1-7ubuntu0.3, 5.40.1-7ubuntu0.4), libc-bin:amd64 (2.43-2ubuntu2.4, 2.43-2ubuntu2.7)
+End-Date: 2026-11-30  12:12:01
+
+=== service status ===
+active
+=== failed units ===
+● getty@tty1.service           loaded failed failed Getty on tty1
+● systemd-modules-load.service loaded failed failed Load Kernel Modules
+2 loaded units listed.
+=== reboot-required ===
+ls: cannot access '/var/run/reboot-required': No such file or directory
+=== auto-upgrades config ===
+APT::Periodic::Update-Package-Lists "1";
+APT::Periodic::Unattended-Upgrade "1";
+
+(apt list --upgradable after the upgrade printed nothing: no updates remaining)
