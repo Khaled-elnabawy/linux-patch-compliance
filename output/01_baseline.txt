@@ -1,0 +1,49 @@
+# Environment and baseline (BEFORE upgrade)
+rescue@relay:~$ whoami
+rescue
+rescue@relay:~$ cat /etc/os-release | head -5
+PRETTY_NAME="Ubuntu 26.04.1 LTS"
+NAME="Ubuntu"
+VERSION_ID="26.04"
+VERSION="26.04.1 LTS (Resolute Raccoon)"
+VERSION_CODENAME=resolute
+rescue@relay:~$ hostname
+relay
+rescue@relay:~$ systemctl is-system-running
+degraded
+
+rescue@relay:~$ systemctl --failed --no-pager
+  UNIT                         LOAD   ACTIVE SUB    DESCRIPTION
+● getty@tty1.service           loaded failed failed Getty on tty1
+● systemd-modules-load.service loaded failed failed Load Kernel Modules
+2 loaded units listed.
+
+rescue@relay:~$ systemctl is-active ssh cron
+inactive
+inactive
+(ssh and cron are not running in this container, so they were not used as health-check targets)
+
+rescue@relay:~$ dpkg -l libc6 libc-bin libc-gconv-modules-extra perl-base | tail -4
+ii  libc-bin                       2.43-2ubuntu2.4   amd64        GNU C Library: Binaries
+ii  libc-gconv-modules-extra:amd64 2.43-2ubuntu2.4   amd64        GNU C Library: Non-essential gconv modules
+ii  libc6:amd64                    2.43-2ubuntu2.4   amd64        GNU C Library: Shared libraries
+ii  perl-base                      5.40.1-7ubuntu0.3 amd64        minimal Perl system
+
+rescue@relay:~$ systemctl is-active rescue-web.service
+active
+rescue@relay:~$ systemctl status rescue-web.service --no-pager | head -12
+● rescue-web.service - Linux Server Rescue practice web service
+     Loaded: loaded (/etc/systemd/system/rescue-web.service; enabled; preset: enabled)
+     Active: active (running) since Mon 2026-11-30 12:01:14 UTC; 7min ago
+   Main PID: 92 (python3)
+      Tasks: 1 (limit: 9521)
+     Memory: 9.9M (peak: 10.4M)
+     CGroup: /docker/<container-id>/system.slice/rescue-web.service
+             └─92 /usr/bin/python3 /opt/rescue-web/server.py
+Nov 30 12:08:27 relay python3[92]: 127.0.0.1 "GET /health HTTP/1.1" 200 -
+
+rescue@relay:~$ curl -s -o /dev/null -w "HTTP %{http_code}\n" http://127.0.0.1:8100
+HTTP 000
+rescue@relay:~$ curl -s -w "\nHTTP %{http_code}\n" http://127.0.0.1:8100/health
+HTTP 000
+(curl could not connect from inside the container; cause not investigated. See README, "Limitations".)
